@@ -27,12 +27,26 @@ function dress(bar, kind) {
   bar.insertSubview_atIndex_(effect, 0);
   bar.setBackgroundColor_(cls("UIColor").clearColor());
   bar.setClipsToBounds_(1);
-  dressed.push({ bar, effect });
+  const hidden = [];
+  try { bar.setTranslucent_(1); } catch (e) {}
+  try { bar.setBackgroundImage_(cls("UIImage").alloc().init()); } catch (e) {}
+  try { bar.setShadowImage_(cls("UIImage").alloc().init()); } catch (e) {}
+  try {
+    const subs = bar.subviews();
+    for (const sub of subs) {
+      if (sub === effect) continue;
+      let name = "";
+      try { name = String(sub.call("class")); } catch (e) {}
+      log("[抖音液态玻璃] 子视图:", name);
+      if (/Background|background/.test(name)) { sub.setHidden_(1); hidden.push(sub); }
+    }
+  } catch (e) { log("[抖音液态玻璃] 子视图扫描失败", String(e)); }
+  dressed.push({ bar, effect, hidden });
   log("[抖音液态玻璃] 已装上:", kind, "圆角", Number(pref("radius") || 24));
 }
 
 function restoreAll() {
-  for (const d of dressed) d.effect.removeFromSuperview();
+  for (const d of dressed) { d.effect.removeFromSuperview(); for (const h of (d.hidden || [])) h.setHidden_(0); }
   dressed.length = 0;
   log("[抖音液态玻璃] 已还原");
 }

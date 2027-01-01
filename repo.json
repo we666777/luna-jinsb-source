@@ -17,13 +17,13 @@
   {
    "id": "com.luna.douyinglass",
    "name": "抖音液态玻璃 · Luna版",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "author": "Luna",
-   "description": "Luna 从零写的抖音液态玻璃第一版：底部标签栏和导航栏换成毛玻璃 + 大圆角 + 细描边。注入抖音后在 Apps 页开启；日志会写明找到几个标签栏。目标适配抖音 iOS 41.7.0，未真机验证。",
+   "description": "Luna 从零写的抖音液态玻璃：底部标签栏毛玻璃 + 大圆角，0.2.0 掀掉抖音自己的底栏背景层。注入抖音后在 Apps 页开启。目标适配抖音 iOS 41.7.0。",
    "section": "抖音",
    "app": "com.ss.iphone.ugc.Aweme",
-   "file": "packages/com.luna.douyinglass-0.1.0.json",
-   "sha256": "80daebf3163e47a75780674c579d559224f812f63c34164ba1e54e8edd677b9e",
+   "file": "packages/com.luna.douyinglass-0.2.0.json",
+   "sha256": "d6f9e61ef143b0b3ed11aa8a37d4d836da4de5d9ea54d122a7c248725f190fd4",
    "icon": "icons/com.luna.douyinglass.png"
   },
   {
