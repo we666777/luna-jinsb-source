@@ -1,0 +1,36 @@
+{
+ "id": "com.luna.douyinglass",
+ "name": "抖音液态玻璃 · Luna版",
+ "version": "0.1.0",
+ "author": "Luna",
+ "description": "Luna 从零写的抖音液态玻璃第一版：底部标签栏和导航栏换成毛玻璃 + 大圆角 + 细描边。注入抖音后在 Apps 页开启；日志会写明找到几个标签栏。目标适配抖音 iOS 41.7.0，未真机验证。",
+ "section": "抖音",
+ "app": "com.ss.iphone.ugc.Aweme",
+ "prefs": [
+  {
+   "default": true,
+   "key": "glass",
+   "kind": "switch",
+   "title": "液态玻璃"
+  },
+  {
+   "default": 24,
+   "key": "radius",
+   "kind": "slider",
+   "max": 36,
+   "min": 0,
+   "step": 2,
+   "title": "圆角大小"
+  },
+  {
+   "default": 20,
+   "key": "tint",
+   "kind": "slider",
+   "max": 60,
+   "min": 0,
+   "step": 5,
+   "title": "玻璃染色浓度"
+  }
+ ],
+ "script": "// DouyinGlass by Luna - liquid-glass tab/nav bars for Douyin, first version.\n// Written from scratch against the jinsb script API using only public UIKit\n// classes (UITabBar / UINavigationBar / UIVisualEffectView), so it does not\n// depend on Douyin's private class names. Every dress/restore is logged.\n\nlet enabled = true;\nconst dressed = []; // {bar, effect, bg, shadow}\n\nfunction makeEffect(bar) {\n  const blur = cls(\"UIBlurEffect\").effectWithStyle_(2); // dark material, Douyin is dark UI\n  const effect = cls(\"UIVisualEffectView\").alloc().initWithEffect_(blur);\n  effect.setFrame_(bar.bounds());\n  effect.setAutoresizingMask_(18); // flexible width + height\n  effect.setUserInteractionEnabled_(0);\n  const layer = effect.layer();\n  layer.setCornerRadius_(Number(pref(\"radius\") || 24));\n  layer.setMasksToBounds_(1);\n  layer.setBorderWidth_(0.5);\n  const tint = Number(pref(\"tint\") || 20) / 100;\n  effect.setBackgroundColor_(cls(\"UIColor\").colorWithWhite_alpha_(1, tint * 0.35));\n  return effect;\n}\n\nfunction dress(bar, kind) {\n  if (dressed.some(d => d.bar === bar)) return;\n  const effect = makeEffect(bar);\n  bar.insertSubview_atIndex_(effect, 0);\n  bar.setBackgroundColor_(cls(\"UIColor\").clearColor());\n  bar.setClipsToBounds_(1);\n  dressed.push({ bar, effect });\n  log(\"[抖音液态玻璃] 已装上:\", kind, \"圆角\", Number(pref(\"radius\") || 24));\n}\n\nfunction restoreAll() {\n  for (const d of dressed) d.effect.removeFromSuperview();\n  dressed.length = 0;\n  log(\"[抖音液态玻璃] 已还原\");\n}\n\nfunction scan() {\n  if (!enabled || !pref(\"glass\")) return;\n  const tabs = views(\"UITabBar\");\n  const navs = views(\"UINavigationBar\");\n  for (const bar of tabs) dress(bar, \"标签栏\");\n  for (const bar of navs) dress(bar, \"导航栏\");\n  log(\"[抖音液态玻璃] 扫描: 标签栏\", tabs.length, \"导航栏\", navs.length, \"已装\", dressed.length);\n}\n\nscan();\nevery(2, scan);\nonPrefs(() => { restoreAll(); scan(); });\nonSwitch(on => { enabled = on; if (on) scan(); else restoreAll(); });\nlog(\"[抖音液态玻璃] 启动, 设备:\", device.model, \"iOS\", device.system);\n"
+}
