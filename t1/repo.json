@@ -1,0 +1,19 @@
+{
+ "name": "Luna 测试一",
+ "description": "Luna 自己写的 jinsb 插件：状态栏秒钟、微信小助手、抖音液态玻璃。",
+ "packages": [
+  {
+   "id": "com.luna.clockseconds",
+   "name": "状态栏秒钟",
+   "version": "1.0.0",
+   "author": "Luna",
+   "description": "开启即生效：状态栏时间变成时:分:秒，每秒跳动。关掉自动恢复系统原来的时间。无设置项。",
+   "section": "状态栏",
+   "only": "bar",
+   "file": "packages/com.luna.clockseconds-1.0.0.json",
+   "sha256": "75cbbea01d401663c276994853244e00944e021084e5d5e21b2670819fcea7f0",
+   "icon": "icons/com.luna.clockseconds.png"
+  }
+ ],
+ "icon": "icon.png"
+}
