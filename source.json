@@ -1,1 +1,5 @@
-{"description":"Luna 自己写的 jinsb 插件。第一个：状态栏秒钟，开启就能看到秒数。","icon":"icon.png","name":"Luna 的小插件"}
+{
+ "description": "Luna 自己写的 jinsb 插件：状态栏秒钟、微信小助手、抖音液态玻璃。",
+ "icon": "icon.png",
+ "name": "Luna 的插件源"
+}
