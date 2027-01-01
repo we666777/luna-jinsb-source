@@ -1,0 +1,43 @@
+{
+ "name": "Luna 源五",
+ "description": "Luna 自己写的 jinsb 插件：状态栏秒钟、微信小助手、抖音液态玻璃。",
+ "packages": [
+  {
+   "id": "com.luna.clockseconds",
+   "name": "状态栏秒钟",
+   "version": "1.0.0",
+   "author": "Luna",
+   "description": "开启即生效：状态栏时间变成时:分:秒，每秒跳动。关掉自动恢复系统原来的时间。无设置项。",
+   "section": "状态栏",
+   "only": "bar",
+   "file": "packages/com.luna.clockseconds-1.0.0.json",
+   "sha256": "75cbbea01d401663c276994853244e00944e021084e5d5e21b2670819fcea7f0",
+   "icon": "icons/com.luna.clockseconds.png"
+  },
+  {
+   "id": "com.luna.douyinglass",
+   "name": "抖音液态玻璃 · Luna版",
+   "version": "0.1.0",
+   "author": "Luna",
+   "description": "Luna 从零写的抖音液态玻璃第一版：底部标签栏和导航栏换成毛玻璃 + 大圆角 + 细描边。注入抖音后在 Apps 页开启；日志会写明找到几个标签栏。目标适配抖音 iOS 41.7.0，未真机验证。",
+   "section": "抖音",
+   "app": "com.ss.iphone.ugc.Aweme",
+   "file": "packages/com.luna.douyinglass-0.1.0.json",
+   "sha256": "80daebf3163e47a75780674c579d559224f812f63c34164ba1e54e8edd677b9e",
+   "icon": "icons/com.luna.douyinglass.png"
+  },
+  {
+   "id": "com.luna.wechathelper",
+   "name": "微信小助手 · Luna版",
+   "version": "0.1.0",
+   "author": "Luna",
+   "description": "Luna 从零写的微信插件第一版：消息防撤回。注入微信后在 Apps 页开启；日志会写明挂上了哪个入口，没挂上把日志截图发 Luna 换入口。自己撤回的消息也会被拦（第一版限制）。目标适配微信 iOS 8.0.81，未真机验证。",
+   "section": "微信",
+   "app": "com.tencent.xin",
+   "file": "packages/com.luna.wechathelper-0.1.0.json",
+   "sha256": "17af7a306088ab3df7999d9f45669fbb18c063dc236f32405e1833d64feb6692",
+   "icon": "icons/com.luna.wechathelper.png"
+  }
+ ],
+ "icon": "icon.png"
+}
