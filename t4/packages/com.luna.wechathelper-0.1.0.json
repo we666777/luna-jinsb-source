@@ -1,0 +1,24 @@
+{
+ "id": "com.luna.wechathelper",
+ "name": "WeChat Helper",
+ "version": "0.1.0",
+ "author": "Luna",
+ "description": "Anti-revoke for WeChat.",
+ "section": "Apps",
+ "app": "com.tencent.xin",
+ "prefs": [
+  {
+   "default": true,
+   "key": "antiRevoke",
+   "kind": "switch",
+   "title": "消息防撤回"
+  },
+  {
+   "default": true,
+   "key": "probe",
+   "kind": "switch",
+   "title": "日志里探查候选入口（排查用）"
+  }
+ ],
+ "script": "// WeChatHelperLite by Luna - WeChat anti-revoke, first version.\n// Written from scratch against the jinsb script API. Class/selector names below are\n// interface facts probed at runtime: nothing is hooked unless the class exists in\n// this WeChat build AND answers the selector, and every hit is logged so the\n// entry point can be confirmed (or corrected) from the jinsb log on device.\n\nconst CANDIDATES = [\n  [\"MessageRevokeMgr\", [\"handleRevokeMsg:\", \"onRevokeMsg:\", \"processRevokeMsg:\",\n                        \"handleRevokeMessage:\", \"onRevokeMessage:\", \"revokeMsg:\"]],\n  [\"CMessageMgr\", [\"onRevokeMsg:\", \"handleRevokeMsg:\", \"processRevokeMsg:\",\n                   \"onRevokeMessage:\", \"handleRevokeMessage:\"]],\n];\n// Probed and logged only, for the next version (ads / moments). Never hooked here.\nconst PROBE_ONLY = [\"WCAdvertiseDataHelper\", \"WCAdvertiseStorage\", \"WCTimelineMgr\",\n                    \"RevokeMessageCellView\", \"CMessageWrap\"];\n\nlet enabled = true;\nlet hooked = 0;\n\nfunction classExists(name) {\n  try { return !!cls(name); } catch (e) { return false; }\n}\nfunction answers(name, selector) {\n  try { return !!cls(name).instancesRespondToSelector_(selector); } catch (e) { return false; }\n}\n\nfor (const [name, selectors] of CANDIDATES) {\n  if (!classExists(name)) { log(\"[微信小助手] 类不存在:\", name); continue; }\n  for (const sel of selectors) {\n    if (!answers(name, sel)) continue;\n    hook(name, sel, (self, orig, arg) => {\n      if (!enabled || !pref(\"antiRevoke\")) return orig();\n      log(\"[微信小助手] 拦下一次撤回, 入口:\", name, sel);\n      return 0; // do not let WeChat process the revoke; the message stays\n    });\n    hooked++;\n    log(\"[微信小助手] 已挂载:\", name, sel);\n  }\n}\n\nif (pref(\"probe\")) {\n  for (const name of PROBE_ONLY) log(\"[微信小助手] 探查类\", name, classExists(name) ? \"存在\" : \"不存在\");\n}\n\nonSwitch(on => { enabled = on; log(\"[微信小助手] 开关:\", on ? \"开\" : \"关\"); });\nlog(\"[微信小助手] 启动, 挂载入口数:\", hooked, \"设备:\", device.model, \"iOS\", device.system);\nif (hooked === 0) log(\"[微信小助手] 警告: 一个入口都没挂上, 把这段日志截图发 Luna\");\n"
+}

@@ -1,0 +1,19 @@
+{
+ "name": "Luna Test Four",
+ "description": "test",
+ "packages": [
+  {
+   "id": "com.luna.wechathelper",
+   "name": "WeChat Helper",
+   "version": "0.1.0",
+   "author": "Luna",
+   "description": "Anti-revoke for WeChat.",
+   "section": "Apps",
+   "app": "com.tencent.xin",
+   "file": "packages/com.luna.wechathelper-0.1.0.json",
+   "sha256": "a5a91cb2feb7c2a063a34a94cdd6d427825d65d20e749bd114db2d5a72c0dada",
+   "icon": "icons/com.luna.wechathelper.png"
+  }
+ ],
+ "icon": "icon.png"
+}
